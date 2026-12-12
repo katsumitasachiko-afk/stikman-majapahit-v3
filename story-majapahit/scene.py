@@ -2205,3 +2205,16 @@ for _r in range(2):
         ball(0.085, FR + V(-2.35 + _c * 0.22, 1.08 + _r * 0.26, 0.32), M("#c9a24a", "gold"),
              squash=(1, 1, 0.62), seg=12, name="mj3_bonang")
 print("MAJAPAHIT V3 keraton props built")
+
+# v3 audit fix: flying newspaper sheets (children of flying_paper groups) + lontar piagam
+_n3 = 0
+for _ob in list(bpy.context.scene.objects):
+    _p = _ob.parent
+    while _p is not None:
+        if _base2(_p.name) in ("flying_paper", "paper_bundle", "bundle_top"):
+            _ob.animation_data_clear(); _ob.hide_render = True; _ob.hide_viewport = True; _n3 += 1
+            break
+        _p = _p.parent
+    if _base2(_ob.name) == "receipt" and _ob.type == "MESH" and _ob.data.materials:
+        _ob.data.materials[0] = M("#d9c49a", "planks", scale=0.35)
+print(f"MAJAPAHIT V3 audit fix: hid {_n3} flying paper parts")

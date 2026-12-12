@@ -30,7 +30,7 @@ jobs:
           FR_MODE: main
           FR_START: "1"
           FR_END: "1"
-          FR_LIST: "60,230,455,620,700,770,900,1010,1070,1200,1300,1370,1470,1620,1700,1820,1835"
+          FR_LIST: "1070,1370,1470"
         run: |
           set -o pipefail
           ./blender-5.2.5-linux-x64/blender -b --factory-startup --python stills_majapahit.py -- story-majapahit 2>&1 | tee render-stills.log
